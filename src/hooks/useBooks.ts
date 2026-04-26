@@ -72,6 +72,7 @@ export function useBooks() {
     const book = books.find(b => b.id === id)
     if (!book) return
 
+    const pagesRead = currentPage - book.current_page
     const updates: Partial<Book> = { current_page: currentPage }
 
     // Auto-passage au statut "lu" si page = total
@@ -85,7 +86,19 @@ export function useBooks() {
       updates.started_at = new Date().toISOString()
     }
 
-    return updateBook(id, updates)
+    const result = await updateBook(id, updates)
+
+    // Enregistre une session de lecture si des pages ont été lues
+    if (pagesRead > 0 && user) {
+      await supabase.from('reading_sessions').insert({
+        book_id: id,
+        user_id: user.id,
+        pages_read: pagesRead,
+        date: new Date().toISOString().split('T')[0],
+      })
+    }
+
+    return result
   }
 
   // ── Statistiques calculées côté client ───────────────────────────────────

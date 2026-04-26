@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:pozzrust.github.io)",
+      "Bash(node -e \"const fs=require\\('fs'\\); const t=fs.readFileSync\\('node_modules/@supabase/supabase-js/dist/index.d.mts','utf-8'\\); const idx=t.indexOf\\('function createClient'\\); console.log\\(t.slice\\(idx, idx+400\\)\\)\")",
+      "Bash(npx tsc *)"
+    ]
+  }
+}

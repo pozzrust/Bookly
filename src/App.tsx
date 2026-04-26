@@ -1,10 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from '@/hooks/useAuth'
+import { TimerProvider } from '@/hooks/useReadingTimer'
 import { AuthPage } from '@/pages/AuthPage'
 import { LibraryPage } from '@/pages/LibraryPage'
 import { StatsPage } from '@/pages/StatsPage'
 import { WishlistPage } from '@/pages/WishlistPage'
 import { ProfilePage } from '@/pages/ProfilePage'
+import { NewsPage } from '@/pages/NewsPage'
 import { AppShell } from '@/components/AppShell'
 
 // Guard : redirige vers /auth si non connecté
@@ -66,6 +68,16 @@ function AppRoutes() {
         }
       />
       <Route
+        path="/news"
+        element={
+          <ProtectedRoute>
+            <AppShell>
+              <NewsPage />
+            </AppShell>
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/wishlist"
         element={
           <ProtectedRoute>
@@ -94,7 +106,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <AppRoutes />
+        <TimerProvider>
+          <AppRoutes />
+        </TimerProvider>
       </AuthProvider>
     </BrowserRouter>
   )
